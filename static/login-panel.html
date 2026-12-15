@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Memoria Artis</title>
+    <link rel="stylesheet" href="/themes/memoriaartis/fonts.css" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #35434c; }
+      .bg {
+        position: fixed; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; object-position: 50% 33%;
+      }
+      .shade {
+        position: fixed; top: 0; left: 0; right: 0; height: 9rem;
+        background: linear-gradient(to bottom, rgb(0 0 0 / 50%), transparent);
+        pointer-events: none;
+      }
+      .wordmark {
+        position: fixed;
+        top: max(1.25rem, env(safe-area-inset-top));
+        left: max(1.25rem, env(safe-area-inset-left));
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        max-width: calc(100vw - 6.5rem);
+        font-family: Newsreader, Georgia, serif;
+        font-size: clamp(1.5rem, 6vw, 1.9375rem);
+        font-weight: 400;
+        letter-spacing: -0.025em;
+        line-height: 1;
+        color: #f2eee5;
+        text-decoration: none;
+      }
+      .brand-logo {
+        display: block;
+        width: 48px;
+        height: 48px;
+        flex: none;
+        filter: brightness(0) invert(1);
+      }
+      @media (max-width: 640px) {
+        .wordmark { gap: 10px; }
+        .brand-logo { width: 40px; height: 40px; }
+      }
+    </style>
+  </head>
+  <body>
+    <img class="bg" src="/brand/login-panel.jpg" alt="" />
+    <div class="shade" aria-hidden="true"></div>
+    <div class="wordmark">
+      <img class="brand-logo" src="/brand/logo.png" alt="" width="48" height="48" />
+      <span>Memoria Artis</span>
+    </div>
+  </body>
+</html>

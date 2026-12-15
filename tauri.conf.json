@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Memoria Artis",
+  "identifier": "ch.memoriaartis.demo",
+  "bundle": {
+    "icon": [
+      "static/icon.png"
+    ],
+    "macOS": {
+      "signingIdentity": "-"
+    }
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": [
+          "memoriaartis"
+        ]
+      }
+    }
+  }
+}

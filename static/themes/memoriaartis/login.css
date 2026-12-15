@@ -1,0 +1,71 @@
+/* Full-viewport login photograph, with the form readable on top.
+   The official wordmark lives in /login-panel.html (top left). */
+
+main:has(iframe[src="/login-panel.html"]) {
+  isolation: isolate;
+  background: #35434c;
+}
+
+main:has(iframe[src="/login-panel.html"]) > section:has(iframe[src="/login-panel.html"]) {
+  display: block !important;
+  position: fixed;
+  inset: 0;
+  width: 100% !important;
+  min-height: 100%;
+  z-index: 0;
+  background: #35434c;
+}
+
+main:has(iframe[src="/login-panel.html"]) iframe[src="/login-panel.html"] {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Hide the small default app icon; the official wordmark is in the panel. */
+main:has(iframe[src="/login-panel.html"]) > div.absolute.top-0.left-0 {
+  display: none;
+}
+
+main:has(iframe[src="/login-panel.html"]) > div.absolute.top-0.right-0 {
+  z-index: 20;
+}
+
+main:has(iframe[src="/login-panel.html"]) > section:last-of-type {
+  position: relative;
+  z-index: 10;
+  width: 100% !important;
+  background: transparent;
+  padding-top: max(6.5rem, calc(5rem + env(safe-area-inset-top))) !important;
+}
+
+main:has(iframe[src="/login-panel.html"]) > section:last-of-type > div {
+  align-items: center;
+}
+
+main:has(iframe[src="/login-panel.html"]) > section:last-of-type > div > div {
+  background: color-mix(in srgb, var(--background) 92%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 0.625rem);
+  padding: 1.5rem 1.5rem 1.25rem;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 28%);
+}
+
+@media (min-width: 768px) {
+  main:has(iframe[src="/login-panel.html"]) > section:last-of-type > div {
+    justify-content: flex-end;
+  }
+
+  main:has(iframe[src="/login-panel.html"]) > section:last-of-type > div > div {
+    padding: 2rem 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  main:has(iframe[src="/login-panel.html"]) > section:last-of-type > div > div {
+    padding: 1.15rem 1rem 1rem;
+  }
+}

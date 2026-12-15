@@ -1,0 +1,181 @@
+{
+  "$schema": "./node_modules/@shellui/core/schemas/shellui.config.schema.json",
+  "title": "Memoria Artis",
+  "version": "0.1.0",
+  "language": [
+    "en",
+    "fr"
+  ],
+  "favicon": "/favicon.png",
+  "appIcon": "/brand/app-icon.png",
+  "logo": "/brand/logo.png",
+  "layout": "sidebar",
+  "start_url": "/carte",
+  "themesDir": "./themes",
+  "theme": "memoriaartis",
+  "backend": {
+    "type": "shellui",
+    "url": "https://id.eu.shellui.com",
+    "companyId": 6,
+    "login": {
+      "methods": [
+        "oauth",
+        "magic_link"
+      ],
+      "oauthProviders": [
+        "github"
+      ],
+      "panelImage": "/brand/login-panel.jpg",
+      "panelUrl": "/login-panel.html"
+    }
+  },
+  "auth": {
+    "desktopScheme": "memoriaartis"
+  },
+  "hosting": {
+    "url": "https://eu.shellui.app",
+    "slug": "c7rme6i6x6m5"
+  },
+  "navigation": [
+    {
+      "title": {
+        "fr": "Explorer",
+        "en": "Explore"
+      },
+      "items": [
+        {
+          "label": {
+            "fr": "Carte",
+            "en": "Map"
+          },
+          "path": "carte",
+          "url": "/app/#/carte",
+          "icon": "/icons/map.svg",
+          "safeForAuthToken": true,
+          "requiresAuth": true,
+          "canUpdateSettings": true
+        },
+        {
+          "label": {
+            "fr": "Recherche",
+            "en": "Search"
+          },
+          "path": "recherche",
+          "url": "/app/#/recherche",
+          "icon": "/icons/search.svg",
+          "safeForAuthToken": true,
+          "requiresAuth": true,
+          "canUpdateSettings": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Archive",
+        "en": "Archive"
+      },
+      "items": [
+        {
+          "label": {
+            "fr": "Professionnels",
+            "en": "Professionals"
+          },
+          "path": "professionnels",
+          "url": "/app/#/professionnels",
+          "icon": "/icons/users.svg",
+          "safeForAuthToken": true,
+          "requiresAuth": true,
+          "canUpdateSettings": true
+        },
+        {
+          "label": {
+            "fr": "Métiers",
+            "en": "Trades"
+          },
+          "path": "metiers",
+          "url": "/app/#/metiers",
+          "icon": "/icons/tree.svg",
+          "safeForAuthToken": true,
+          "requiresAuth": true,
+          "canUpdateSettings": true
+        },
+        {
+          "label": {
+            "fr": "Savoir-faire",
+            "en": "Know-how"
+          },
+          "path": "savoir-faire",
+          "url": "/app/#/savoir-faire",
+          "icon": "/icons/book.svg",
+          "safeForAuthToken": true,
+          "requiresAuth": true,
+          "canUpdateSettings": true
+        },
+        {
+          "label": {
+            "fr": "Graphe des savoir-faire",
+            "en": "Know-how graph"
+          },
+          "path": "graphe",
+          "url": "/app/#/graphe",
+          "icon": "/icons/graph.svg",
+          "safeForAuthToken": true,
+          "requiresAuth": true,
+          "canUpdateSettings": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Collecte",
+        "en": "Collecting"
+      },
+      "items": [
+        {
+          "label": {
+            "fr": "Sessions et ressources",
+            "en": "Sessions and resources"
+          },
+          "path": "sessions",
+          "url": "/app/#/sessions",
+          "icon": "/icons/video.svg",
+          "safeForAuthToken": true,
+          "requiresAuth": true,
+          "canUpdateSettings": true
+        },
+        {
+          "label": {
+            "fr": "Pratiques documentées",
+            "en": "Documented practices"
+          },
+          "path": "pratiques",
+          "url": "/app/#/pratiques",
+          "icon": "/icons/clipboard.svg",
+          "safeForAuthToken": true,
+          "requiresAuth": true,
+          "canUpdateSettings": true
+        },
+        {
+          "label": {
+            "fr": "Droits et accords",
+            "en": "Rights and agreements"
+          },
+          "path": "droits",
+          "url": "/app/#/droits",
+          "icon": "/icons/shield.svg",
+          "safeForAuthToken": true,
+          "requiresAuth": true,
+          "canUpdateSettings": true
+        }
+      ]
+    }
+  ],
+  "security": {
+    "csp": {
+      "connectSrc": [
+        "https://gphvlirxronwxbgscyap.supabase.co",
+        "https://tiles.openfreemap.org"
+      ]
+    }
+  }
+}

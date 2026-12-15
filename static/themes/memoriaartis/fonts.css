@@ -1,0 +1,5 @@
+/* Fonts from memoriaartis.ch (SIL Open Font License). */
+@font-face { font-family: 'Manrope'; src: url('./fonts/manrope-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url('./fonts/manrope-medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url('./fonts/manrope-semibold.woff2') format('woff2'); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: 'Newsreader'; src: url('./fonts/newsreader-regular.woff2') format('woff2'); font-weight: 400 600; font-display: swap; }

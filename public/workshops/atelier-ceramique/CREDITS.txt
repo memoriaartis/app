@@ -1,0 +1,5 @@
+"Ceramic Studio" by victorsaliba (Victor Saliba), Gaussian splat of a ceramic studio in Montreal,
+trained with Spirula Studio. Published on SuperSplat: https://superspl.at/scene/13b9a601
+License: CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/ (downloadable by the author's choice).
+Changes: none. The two SOG chunks (0_0, 0_1) are the scene's published streamed level 0, copied as is.
+Non-commercial demo use only. Replace with a capture of a real workshop before any commercial use.

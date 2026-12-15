@@ -1,0 +1,36 @@
+{
+  "name": "memoriaartis",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Memoria Artis archive prototype, a Shellui child app backed by Supabase (demo data).",
+  "type": "module",
+  "scripts": {
+    "start": "shellui start",
+    "start:app": "vite",
+    "build": "shellui build && vite build && node scripts/media-csp.mjs",
+    "deploy": "shellui deploy",
+    "typecheck": "tsc --noEmit",
+    "dev": "vite",
+    "build:app": "vite build --outDir static/app --emptyOutDir && shellui build --app --bundles app,dmg",
+    "build:app:win": "vite build --outDir static/app --emptyOutDir && shellui build --app --bundles nsis,msi"
+  },
+  "dependencies": {
+    "@shellui/cli": "0.10.1",
+    "@shellui/core": "0.10.1",
+    "@shellui/sdk": "0.10.1",
+    "maplibre-gl": "^6.21.0",
+    "playcanvas": "2.24.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/cli": "^2.13.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.4.0"
+  }
+}
