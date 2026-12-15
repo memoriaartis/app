@@ -11,6 +11,7 @@
     "deploy": "shellui deploy",
     "typecheck": "tsc --noEmit",
     "dev": "vite",
+    "dev:shell": "node scripts/patch-shellui-dev-translations.mjs && shellui dev --run \"npm run start:app\" --follow http://localhost:5173",
     "build:app": "vite build --outDir static/app --emptyOutDir && shellui build --app --bundles app,dmg",
     "build:app:win": "vite build --outDir static/app --emptyOutDir && shellui build --app --bundles nsis,msi"
   },
