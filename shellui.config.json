@@ -11,6 +11,11 @@
   "logo": "/brand/logo.png",
   "layout": "sidebar",
   "start_url": "/carte",
+  "dev": {
+    "run": "npm run start:app",
+    "url": "http://localhost:7173",
+    "name": "app"
+  },
   "themesDir": "./themes",
   "theme": "memoriaartis",
   "backend": {
@@ -49,7 +54,7 @@
             "en": "Map"
           },
           "path": "carte",
-          "url": "/app/#/carte",
+          "url": "${SHELLUI_APP_URL:-http://localhost:7173}/#/carte",
           "icon": "/icons/map.svg",
           "safeForAuthToken": true,
           "requiresAuth": true,
@@ -61,7 +66,7 @@
             "en": "Search"
           },
           "path": "recherche",
-          "url": "/app/#/recherche",
+          "url": "${SHELLUI_APP_URL:-http://localhost:7173}/#/recherche",
           "icon": "/icons/search.svg",
           "safeForAuthToken": true,
           "requiresAuth": true,
@@ -81,7 +86,7 @@
             "en": "Professionals"
           },
           "path": "professionnels",
-          "url": "/app/#/professionnels",
+          "url": "${SHELLUI_APP_URL:-http://localhost:7173}/#/professionnels",
           "icon": "/icons/users.svg",
           "safeForAuthToken": true,
           "requiresAuth": true,
@@ -93,7 +98,7 @@
             "en": "Trades"
           },
           "path": "metiers",
-          "url": "/app/#/metiers",
+          "url": "${SHELLUI_APP_URL:-http://localhost:7173}/#/metiers",
           "icon": "/icons/tree.svg",
           "safeForAuthToken": true,
           "requiresAuth": true,
@@ -105,7 +110,7 @@
             "en": "Know-how"
           },
           "path": "savoir-faire",
-          "url": "/app/#/savoir-faire",
+          "url": "${SHELLUI_APP_URL:-http://localhost:7173}/#/savoir-faire",
           "icon": "/icons/book.svg",
           "safeForAuthToken": true,
           "requiresAuth": true,
@@ -117,7 +122,7 @@
             "en": "Know-how graph"
           },
           "path": "graphe",
-          "url": "/app/#/graphe",
+          "url": "${SHELLUI_APP_URL:-http://localhost:7173}/#/graphe",
           "icon": "/icons/graph.svg",
           "safeForAuthToken": true,
           "requiresAuth": true,
@@ -137,7 +142,7 @@
             "en": "Sessions and resources"
           },
           "path": "sessions",
-          "url": "/app/#/sessions",
+          "url": "${SHELLUI_APP_URL:-http://localhost:7173}/#/sessions",
           "icon": "/icons/video.svg",
           "safeForAuthToken": true,
           "requiresAuth": true,
@@ -149,7 +154,7 @@
             "en": "Documented practices"
           },
           "path": "pratiques",
-          "url": "/app/#/pratiques",
+          "url": "${SHELLUI_APP_URL:-http://localhost:7173}/#/pratiques",
           "icon": "/icons/clipboard.svg",
           "safeForAuthToken": true,
           "requiresAuth": true,
@@ -161,7 +166,7 @@
             "en": "Rights and agreements"
           },
           "path": "droits",
-          "url": "/app/#/droits",
+          "url": "${SHELLUI_APP_URL:-http://localhost:7173}/#/droits",
           "icon": "/icons/shield.svg",
           "safeForAuthToken": true,
           "requiresAuth": true,
