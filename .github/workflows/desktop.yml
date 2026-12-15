@@ -1,0 +1,150 @@
+name: Desktop build
+
+# Builds the ad-hoc-signed Memoria Artis desktop app with Shellui's Tauri support
+# (shellui build --app, bundle.macOS.signingIdentity "-"). A tag such as
+# v0.1.1-desktop also publishes a GitHub release. There is no Apple Developer
+# account, so the app is not notarized. The Windows job builds the same app
+# (shellui build --app --bundles nsis,msi). It is not code signed, so Windows
+# SmartScreen shows "unknown publisher" on first run.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    paths:
+      - '.github/workflows/desktop.yml'
+      - 'tauri.conf.json'
+      - 'shellui.config.json'
+      - 'package.json'
+      - 'package-lock.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: dmg (${{ matrix.arch }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            os: macos-latest
+          - arch: x64
+            os: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: dist/app/src-tauri
+      - run: npm ci
+      - run: npm run build:app
+      - name: Verify ad-hoc signature
+        run: |
+          set -euo pipefail
+          APP="dist/app/src-tauri/target/release/bundle/macos/Memoria Artis.app"
+          test -d "$APP"
+          echo "=== codesign -dv (built .app) ==="
+          codesign -dv --verbose=2 "$APP" 2>&1
+          echo "=== codesign --verify --deep --strict (built .app) ==="
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          echo "=== spctl --assess (built .app; ad-hoc is expected to be rejected) ==="
+          spctl --assess --type execute --verbose=2 "$APP" 2>&1 || true
+      - name: Name the dmg
+        run: |
+          # The child app under /app/ must be bundled next to the shell.
+          test -f dist/web/app/index.html
+          mkdir out
+          cp dist/app/src-tauri/target/release/bundle/dmg/*.dmg "out/MemoriaArtis-${{ matrix.arch }}.dmg"
+      - name: Verify signature inside the dmg
+        run: |
+          set -euo pipefail
+          MOUNT="$RUNNER_TEMP/memoriaartis-dmg"
+          mkdir -p "$MOUNT"
+          trap 'hdiutil detach "$MOUNT" || true' EXIT
+          hdiutil attach "out/MemoriaArtis-${{ matrix.arch }}.dmg" -readonly -nobrowse -mountpoint "$MOUNT"
+          APP="$MOUNT/Memoria Artis.app"
+          test -d "$APP"
+          echo "=== codesign -dv (app in dmg) ==="
+          codesign -dv --verbose=2 "$APP" 2>&1
+          echo "=== codesign --verify --deep --strict (app in dmg) ==="
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          echo "=== spctl --assess (app in dmg; ad-hoc is expected to be rejected) ==="
+          spctl --assess --type execute --verbose=2 "$APP" 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MemoriaArtis-${{ matrix.arch }}-dmg
+          path: out/*.dmg
+          if-no-files-found: error
+
+  windows:
+    name: exe (x64)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: dist/app/src-tauri
+      - run: npm ci
+      - run: node scripts/patch-shellui-windows.mjs
+      - run: npm run build:app:win
+      - name: Name the installers
+        run: |
+          set -euo pipefail
+          # The child app under /app/ must be bundled next to the shell.
+          test -f dist/web/app/index.html
+          BUNDLE=dist/app/src-tauri/target/release/bundle
+          mkdir out
+          cp "$BUNDLE"/nsis/*-setup.exe out/MemoriaArtis-x64-setup.exe
+          cp "$BUNDLE"/msi/*.msi out/MemoriaArtis-x64.msi
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MemoriaArtis-x64-windows
+          path: out/*
+          if-no-files-found: error
+
+  release:
+    name: GitHub release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: MemoriaArtis-*
+          path: out
+          merge-multiple: true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --verify-tag --prerelease \
+            --title "Memoria Artis desktop $TAG" \
+            --notes "Demo builds, not code signed. macOS: MemoriaArtis-arm64.dmg is for Apple silicon, MemoriaArtis-x64.dmg for Intel Macs. Drag the app to Applications, then right-click Open. Windows: run MemoriaArtis-x64-setup.exe (SmartScreen: More info, then Run anyway); the .msi is the same app. See the README."
+          gh release upload "$TAG" out/* --clobber
